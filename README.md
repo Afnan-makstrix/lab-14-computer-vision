@@ -18,7 +18,7 @@ In the last cell, leave the separation at **35 pixels** and move the NMS thresho
 
 | Step | Method |
 |---|---|
-| Generate images | 50 training frames and 24 test frames, seed 14 |
+| Generate images | 50 training frames and 24 test frames, seed 81 |
 | Extract features | HOG for edges and LBP for texture |
 | Detect candidates | Linear SVM with 20 × 20 and 36 × 36 windows |
 | Remove duplicates | Greedy non-maximum suppression at IoU 0.40 |
@@ -27,7 +27,7 @@ In the last cell, leave the separation at **35 pixels** and move the NMS thresho
 
 ![Reference boxes, SVM predictions, precision-recall curve and threshold sweep](benchmark.svg)
 
-The detector achieved **0.458 AP at IoU 0.50** across 48 synthetic targets. The bright spot on the right represents glare. The lower plots show how changing the SVM cutoff affects precision and recall.
+The detector achieved **0.987 AP at IoU 0.50** across 48 synthetic targets. The angled highlight and smaller spot simulate glare. Repeated layouts make this synthetic test unusually easy. The lower plots show how changing the SVM cutoff affects precision and recall.
 
 Only the classical detector was evaluated. Clinical performance and CNN and transformer comparisons remain unmeasured.
 
