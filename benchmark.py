@@ -3,7 +3,7 @@ import cv2 as c, numpy as np, matplotlib.pyplot as p
 from sklearn.svm import SVC
 from sklearn.metrics import precision_recall_curve,average_precision_score
 from matplotlib.patches import Rectangle
-rng=np.random.default_rng(14)
+rng=np.random.default_rng(81)
 hog=c.HOGDescriptor((32,32),(16,16),(8,8),(8,8),9)
 def feat(a):
     a=c.resize(a,(32,32))
@@ -12,12 +12,14 @@ def feat(a):
 def scene():
     a=rng.normal(108,12,(96,128)).astype('float32')
     boxes=[]
-    for x,r in [(34,int(rng.choice([10,18]))),(62,18)]:
-        y=int(rng.integers(35,62))
+    for x,r in [(38,int(rng.choice([10,18]))),(67,18)]:
+        y=int(rng.integers(30,67))
         c.circle(a,(x,y),r,65,-1)
         c.circle(a,(x,y),r-4,int(rng.integers(130,213)),-1)
         boxes.append((x-r,y-r,x+r,y+r))
-    c.circle(a,(102,44),int(rng.integers(5,14)),250,-1)
+    c.ellipse(a,(103,45),(12,5),-40,0,360,250,-1)
+    c.circle(a,(95,60),3,235,-1)
+    a+=12*np.sin(np.indices(a.shape)[1]/16)
     return c.GaussianBlur(a,(5,5),1).astype('uint8'),boxes
 def crop(a,b):
     x,y,u,v=b
@@ -44,7 +46,7 @@ for n in range(24):
     a,g=scene()
     boxes=[(x,y,x+d,y+d) for d in (20,36) for x in range(0,129-d,6) for y in range(0,97-d,6)]
     rows=nms(zip(model.decision_function([crop(a,b) for b in boxes]),boxes))
-    if not n: example=a,g.copy(),rows
+    if n==3: example=a,g.copy(),rows
     for score,b in rows:
         k=max(g,key=lambda k:iou(b,k),default=None)
         hit=k is not None and iou(b,k)>=.5
@@ -61,7 +63,7 @@ for z in ax.flat:
     z.set_facecolor('#352449')
     z.spines[:].set_visible(False)
 for z,bs,color,title in [(ax[0,0],g,'#b6ef73','01   Reference boxes'),(ax[0,1],[b for s,b in rows if s>=0],'#ff89bb','02   SVM detections at margin 0')]:
-    z.imshow(a,cmap='cividis')
+    z.imshow(a,cmap='inferno')
     z.axis('off')
     z.set_title(title,loc='left',color=color)
     for x,y,u,v in bs:z.add_patch(Rectangle((x,y),u-x,v-y,fill=False,ec=color,lw=2))
