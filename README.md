@@ -2,8 +2,6 @@
 
 [Launch notebook](https://colab.research.google.com/github/Afnan-makstrix/lab-14-computer-vision/blob/main/Lab14_Ulcer_Detection.ipynb) | [Interactive demo](explore.html)
 
-Adapted from [Muhammad Bilal Butt?s Lab 14](https://github.com/TheBilalButt/Computer-Vision-Labs/tree/main/lab%2014).
-
 ## What This Lab Is About
 
 A bright reflection can look like an ulcer, and two nearby ulcers can overlap enough for a detector to discard one. This lab explores both problems with a sliding-window SVM on synthetic images.
