@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lab 14 | Overlap</title>
+<style>body{background:#211632;color:white;font:18px system-ui;max-width:680px;margin:8vh auto;padding:20px}svg{width:100%;background:#352449;border-radius:20px}input{width:100%;accent-color:yellowgreen}strong{color:yellowgreen}</style>
+<strong>LAB 14 / GEOMETRY SIMULATOR</strong><h1>When does a neighbor disappear?</h1>
+<p>Two candidate boxes score 0.92 and 0.81. Move the second box or change the suppression threshold. Dashed hotpink means discarded.</p>
+<svg viewBox="0 0 400 190"><rect x="60" y="30" width="130" height="130" stroke="yellowgreen" fill="#40dddd22" stroke-width="3"/><rect id="box" y="30" width="130" height="130" stroke="hotpink" fill="#ffaa0022" stroke-width="3"/></svg>
+<label>Horizontal separation in pixels<input id="gap" type="range" max="190" value="35"></label>
+<label>NMS threshold<input id="cut" type="range" value="50"></label>
+<h2 id="result"></h2>
+<script>
+function draw(){
+ const d=+gap.value,t=cut.value/100,i=Math.max(0,130-d),v=i/(260-i)
+ box.setAttribute('x',60+d)
+ box.setAttribute('stroke-dasharray',v>t?'6 4':'none')
+ result.textContent=d+' px | IoU '+v.toFixed(3)+' | threshold '+t.toFixed(2)+' | '+(v>t?'Second suppressed':'Both kept')
+}
+document.oninput=draw;draw()
+</script>
